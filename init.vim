@@ -9,9 +9,14 @@ Plug 'maxmellon/vim-jsx-pretty'
 Plug 'w0rp/ale'
 call plug#end()
 
-:hi Normal guibg=NONE ctermbg=NONE
+hi Normal guibg=NONE ctermbg=NONE
+hi NonText guibg=NONE ctermbg=NONE
+hi SpecialKey ctermfg=69
+
+" absolute line numbers, highlight
 set number
-set relativenumber
+set cursorline
+" set relativenumber
 
 " make searches always case insensitive
 set ic
@@ -41,3 +46,19 @@ let g:ale_sign_error = '❌'
 let g:ale_sign_warning = '⚠️'
 let g:ale_fix_on_save = 1
 let g:ale_ruby_rubocop_executable = 'bin/rubocop'
+
+" Exit INSERT mode with jk
+imap jk <ESC>
+
+" Highlight column 80, wrap long lines
+set colorcolumn=80
+set wrap
+
+" Display spaces, trailing spaces and control chars
+set listchars=eol:$,tab:\|-,trail:=,space:·
+set list
+
+" Ignore case on search unless uppercase is found
+set ignorecase
+set smartcase
+
