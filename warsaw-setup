@@ -1,0 +1,5 @@
+#!/bin/zsh
+
+rm /Library/LaunchAgents/*warsaw*
+cp ./warsaw-up /usr/local/bin
+cp ./warsaw-down /usr/local/bin

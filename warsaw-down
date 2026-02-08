@@ -1,0 +1,3 @@
+#!/bin/zsh
+
+launchctl unload -F /Library/LaunchDaemons/com.topazofd.warsaw.plist
