@@ -1,5 +1,5 @@
 call plug#begin()
-Plug 'jlcrochet/vim-ruby'
+Plug 'vim-ruby/vim-ruby'
 Plug 'tpope/vim-rails'
 Plug 'junegunn/fzf.vim'
 
@@ -7,19 +7,19 @@ Plug 'yuezk/vim-js'
 Plug 'HerringtonDarkholme/yats.vim'
 Plug 'maxmellon/vim-jsx-pretty'
 Plug 'w0rp/ale'
+
+Plug 'rebelot/kanagawa.nvim'
 call plug#end()
+
+colorscheme kanagawa
 
 hi Normal guibg=NONE ctermbg=NONE
 hi NonText guibg=NONE ctermbg=NONE
 hi SpecialKey ctermfg=69
 
-" absolute line numbers, highlight
-set number
+" relative + current line numbers, highlight
+set number relativenumber
 set cursorline
-" set relativenumber
-
-" make searches always case insensitive
-set ic
 
 " make tabs always be 2 spaces
 set expandtab
@@ -59,6 +59,4 @@ set listchars=eol:$,tab:\|-,trail:=,space:·
 set list
 
 " Ignore case on search unless uppercase is found
-set ignorecase
-set smartcase
-
+set ignorecase smartcase
