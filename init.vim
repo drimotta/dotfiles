@@ -1,6 +1,7 @@
 call plug#begin()
 Plug 'vim-ruby/vim-ruby'
 Plug 'tpope/vim-rails'
+Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim'
 
 Plug 'yuezk/vim-js'
