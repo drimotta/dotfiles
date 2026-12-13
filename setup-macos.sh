@@ -2,10 +2,7 @@
 
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-brew install neovim
-brew install tmux
-brew install fzf
-brew install the_silver_searcher
+brew install git 1password-cli neovim tmux fzf the_silver_searcher glow bat
 
 sudo ./warsaw-setup
 
