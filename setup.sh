@@ -7,5 +7,12 @@ mkdir -p $NVIM_CONFIG
 ln -s `pwd`/init.vim $NVIM_CONFIG
 sh -c 'curl -fLo "${NVIM_CONFIG}/site/autoload/plug.vim --create-dirs \
        https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
-mkdir $HOME/.bin
+mkdir -p "$HOME/.bin"
 for zfile in $(ls z*); rm ~/.$zfile && ln -s `pwd`/$zfile ~/.$zfile;
+
+# Install portable global git hooks (e.g. ctx-builder main-branch refresh)
+GIT_HOOKS_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/git/hooks"
+mkdir -p "$(dirname "$GIT_HOOKS_DIR")"
+rm -rf "$GIT_HOOKS_DIR"
+ln -sfn "$(pwd)/git/hooks" "$GIT_HOOKS_DIR"
+git config --global core.hooksPath "$GIT_HOOKS_DIR"

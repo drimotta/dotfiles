@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+# Preserve any repo-local hook before running the global ctx-builder refresh.
+LOCAL_HOOK="$(git rev-parse --git-common-dir 2>/dev/null)/hooks/post-merge"
+if [[ -x "$LOCAL_HOOK" && "$LOCAL_HOOK" != "$0" ]]; then
+  "$LOCAL_HOOK" "$@" || exit $?
+fi
+
+"$(dirname "$0")/_ctx-refresh.sh"
+exit 0

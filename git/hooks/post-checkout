@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+# Preserve any repo-local hook before running the global ctx-builder refresh.
+LOCAL_HOOK="$(git rev-parse --git-common-dir 2>/dev/null)/hooks/post-checkout"
+if [[ -x "$LOCAL_HOOK" && "$LOCAL_HOOK" != "$0" ]]; then
+  "$LOCAL_HOOK" "$@" || exit $?
+fi
+
+# Only trigger on branch checkouts ($3 == 1), not individual file checkouts ($3 == 0).
+if [[ "${3:-0}" == "1" ]]; then
+  "$(dirname "$0")/_ctx-refresh.sh"
+fi
+exit 0
