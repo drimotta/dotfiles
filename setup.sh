@@ -7,4 +7,5 @@ mkdir -p $NVIM_CONFIG
 ln -s `pwd`/init.vim $NVIM_CONFIG
 sh -c 'curl -fLo "${NVIM_CONFIG}/site/autoload/plug.vim --create-dirs \
        https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+mkdir $HOME/.bin
 for zfile in $(ls z*); rm ~/.$zfile && ln -s `pwd`/$zfile ~/.$zfile;
